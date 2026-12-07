@@ -1,0 +1,25 @@
+{
+    // Misma configuración que Examen_TallerV/Examen_TallerV/.vscode/settings.json.
+    // VS Code solo lee el .vscode de la carpeta que se abre, así que sin esto, al abrir
+    // esta carpeta, se encendía el IntelliSense de Microsoft ("cannot open source file
+    // stm32f4xx_hal.h") y CMake usaba /usr/bin/cmake en vez de cube-cmake.
+    "cmake.sourceDirectory": "${workspaceFolder}/Examen_TallerV/Examen_TallerV",
+
+    // El código lo analiza clangd (el de STM32Cube); el IntelliSense de Microsoft va apagado.
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "C_Cpp.errorSquiggles": "disabled",
+
+    "cmake.cmakePath": "cube-cmake",
+    "cmake.configureArgs": [
+        "-DCMAKE_COMMAND=cube-cmake"
+    ],
+    "cmake.preferredGenerators": [
+        "Ninja"
+    ],
+    "stm32cube-ide-clangd.path": "cube",
+    "stm32cube-ide-clangd.arguments": [
+        "starm-clangd",
+        "--query-driver=${env:CUBE_BUNDLE_PATH}/gnu-tools-for-stm32/14.3.1+st.2/bin/arm-none-eabi-gcc*",
+        "--query-driver=${env:CUBE_BUNDLE_PATH}/gnu-tools-for-stm32/14.3.1+st.2/bin/arm-none-eabi-g++*"
+    ]
+}
